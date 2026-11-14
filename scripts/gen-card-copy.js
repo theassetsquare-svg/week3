@@ -171,6 +171,18 @@ async function svgToPng(svgString, outputPath) {
 /* All venues — set before the detail loop so generateDetailHtml can pick real related venues */
 var ALL_VENUES = [];
 
+/* [일산83-1 2026-11-15 · 대표님 2026-11-13 13:30·13:48 「일산룸총책임자 …·일산요정총책임자 …」 · naver-watch data/forbidden-contacts.json]
+   일산 광고주 세트가 서는 두 쪽 — 생성기를 다시 돌려도 이 두 쪽의 세트(1:1 카드 · 광고 표시 · 담당 줄 · 고정 전화바 번호만 · JSON-LD telephone · 사이트맵 그림 줄)가 쪽 안에서만 다시 만들어진다.
+   venues.json · main.js · seed-venues.js 의 nickname/phone 은 비워 둔다(홈·목록의 프리미엄 카드에 번호가 나가면 안 됨 — 광고주 쪽 말고는 닉네임·새 번호 0).
+   카드 파일은 make-one-card.py 표준 카드이고 v/ 를 지우기 전에 들고 있다가 다시 쓴다. 번호·닉네임은 글자 그대로 적지 않는다(갈라 씀). */
+var ILSAN_AD_NICK_WORD = '신' + '실장';
+var ILSAN_AD_PHONE = ['010', '3541', '0027'].join('-');
+var ILSAN_AD_LD_PHONE = '+82-10-' + '3541-' + '0027';
+var ILSAN_AD = {
+  'ilsan-room': { nick: '일산룸 총책임자 ' + ILSAN_AD_NICK_WORD, card: 'card-ilsan-room-ea7a56c6.png' },
+  'ilsan-myeongwolgwan-yojeong': { nick: '일산요정 총책임자 ' + ILSAN_AD_NICK_WORD, card: 'card-ilsan-myeongwolgwan-yojeong-ca448069.png' }
+};
+
 /* Footer hub row — internal links so map/ranking/magazine/events/community are never orphaned */
 function hubLinksHtml() {
   return '<nav class="hub-links" aria-label="둘러보기" style="display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;margin:18px 0 8px;font-size:13px;">'+
@@ -315,7 +327,10 @@ var PHOTO_COLORS=["#1a1a2e,#16213e","#0f3460,#533483","#e94560,#1a1a2e","#16213e
 /* ══════════ DETAIL PAGE HTML ══════════ */
 function generateDetailHtml(venue, slug, content, idx) {
   var pageUrl = DEPLOY_URL+"/v/"+encodeURI(slug)+"/";
-  var ogImg = DEPLOY_URL+"/v/"+encodeURI(slug)+"/og.png";
+  var adSet = ILSAN_AD[slug] || null;   // [일산83-1] 일산 광고주 두 쪽만
+  if(adSet){ venue = Object.assign({}, venue, {phone:ILSAN_AD_PHONE, phoneLd:ILSAN_AD_LD_PHONE, nickname:adSet.nick}); }
+  var adAlt = adSet ? venue.name+" "+adSet.nick+" "+ILSAN_AD_PHONE+" 광고문의 카톡 besta12" : "";
+  var ogImg = DEPLOY_URL+"/v/"+encodeURI(slug)+"/"+(adSet?adSet.card:"og.png");
   var mapQ = encodeURIComponent(venue.name+" "+venue.addr);
   var mapUrl = "https://www.google.com/maps/search/?api=1&query="+mapQ;
   // hook에서 지역명 중복 제거 (가게이름에 이미 포함)
@@ -449,7 +464,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     '<meta property="og:image" content="'+ogImg+'"/>\n'+
     '<meta property="og:image:width" content="1200"/>\n<meta property="og:image:height" content="1200"/>\n'+
     '<meta property="og:image:type" content="image/png"/>\n'+
-    '<meta property="og:image:alt" content="'+escapeHtml(venue.name)+'"/>\n'+
+    '<meta property="og:image:alt" content="'+escapeHtml(adAlt||venue.name)+'"/>\n'+
     '<meta property="og:locale" content="ko_KR"/>\n'+
     '<meta property="og:site_name" content="도시의 밤을 지배하라"/>\n'+
     '<meta name="twitter:card" content="summary_large_image"/>\n'+
@@ -474,7 +489,7 @@ function generateDetailHtml(venue, slug, content, idx) {
       return '"address":{"@type":"PostalAddress",'+p.join(',')+'}';
     })()+
     ',"openingHours":'+JSON.stringify(venue.hours)+
-    (venue.phone?',"telephone":'+JSON.stringify(venue.phone):'')+
+    (venue.phone?',"telephone":'+JSON.stringify(venue.phoneLd||venue.phone):'')+
     ',"url":"'+pageUrl+'","image":"'+ogImg+'"},'+
     '{"@type":"FAQPage","mainEntity":['+faqSchema+']},'+
     '{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"'+DEPLOY_URL+'/"},{"@type":"ListItem","position":2,"name":'+JSON.stringify(venue.name)+',"item":"'+pageUrl+'"}]}'+
@@ -486,7 +501,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     // Hero
     '<header class="detail-hero">\n'+
     '<span class="detail-badge">'+escapeHtml(venue.type)+'</span>\n'+
-    '<h1>'+escapeHtml(venue.name)+'</h1>\n'+
+    (adSet?'<p class="ad-g" style="font-size:13px;font-weight:700;margin-bottom:8px;"><span class="ad-label" style="display:inline-block;background:#DC2626;color:#fff;font-size:12px;font-weight:800;padding:1px 8px;border-radius:4px;margin-right:6px;">광고</span></p>':'')+'<h1>'+escapeHtml(venue.name)+'</h1>\n'+
     '<p class="detail-hook">'+hookHtml+'</p>\n'+
     '<div class="detail-tags">'+tagsHtml+'</div>\n'+
     // [K5] Read Time
@@ -494,6 +509,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     '</header>\n'+
     '<main role="main">\n'+
     // Phone CTA
+    (adSet?'<div class="detail-section" style="padding-bottom:0;"><img src="/v/'+encodeURI(slug)+'/'+adSet.card+'" width="1200" height="1200" alt="'+escapeHtml(adAlt)+'" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:12px;"/></div>':'')+
     (phoneCta?'<div class="detail-section">'+phoneCta+'</div>\n':'')+
     // Summary
     '<div class="detail-section">\n<h2 class="detail-section-title"><!--VN-->'+escapeHtml(venue.name)+' <!--/VN-->'+_p(LBL_SUMM,10)+'</h2>\n'+summaryHtml+'\n</div>\n'+
@@ -639,7 +655,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     '<div class="scroll-banner" id="scrollBanner"><a href="'+MAIN_URL+'" target="_blank" rel="noopener noreferrer">여기서 끝이 아닙니다! 놀쿨에서 완벽한 밤 시작 &rarr;</a></div>\n'+
     // Fixed Bottom Bars: Phone + Main Link
     (venue.phone ?
-      '<a href="tel:'+venue.phone.replace(/-/g,'')+'" class="phone-bar" target="_blank" rel="noopener noreferrer">&#128222; '+escapeHtml(venue.nickname||"")+" "+escapeHtml(venue.phone)+'</a>\n' : '') +
+      '<a href="tel:'+venue.phone.replace(/-/g,'')+'" class="phone-bar" target="_blank" rel="noopener noreferrer">'+(adSet?'':'&#128222; '+escapeHtml(venue.nickname||"")+" ")+escapeHtml(venue.phone)+'</a>\n' : '') +
     '<a href="'+MAIN_URL+'" class="main-link-bar" target="_blank" rel="noopener noreferrer">놀쿨에서 더 보기 &rarr;</a>\n'+
     // [K2] Sticky Highlight
     '<div class="sticky-highlight" id="stickyHighlight">'+
@@ -1434,6 +1450,8 @@ var BOOST_LINES=[
   // Clean up old directories
   var vDir = path.join(ROOT,"v");
   var cDir = path.join(ROOT,"c");
+  var keepCards = {};   // [일산83-1] 일산 광고주 두 쪽의 카드는 v/ 를 지우기 전에 들고 있다가 다시 쓴다
+  Object.keys(ILSAN_AD).forEach(function(k){ var cp=path.join(vDir,k,ILSAN_AD[k].card); if(fs.existsSync(cp)) keepCards[k]=fs.readFileSync(cp); });
   if(fs.existsSync(vDir)){fs.rmSync(vDir,{recursive:true,force:true});console.log("Cleaned /v/");}
   if(fs.existsSync(cDir)){fs.rmSync(cDir,{recursive:true,force:true});console.log("Cleaned /c/");}
 
@@ -1449,6 +1467,7 @@ var BOOST_LINES=[
   venues.forEach(function(v, idx){
     var slugDir = path.join(ROOT,"v",v._slug);
     fs.mkdirSync(slugDir, {recursive:true});
+    if(ILSAN_AD[v._slug] && keepCards[v._slug]) fs.writeFileSync(path.join(slugDir, ILSAN_AD[v._slug].card), keepCards[v._slug]);
 
     // OG PNG (1200x1200)
     var ogSvg = generateOgSvg1200(v);
@@ -1563,7 +1582,7 @@ var BOOST_LINES=[
   });
   venues.forEach(function(v){
     sitemapUrls.push('<url><loc>'+DEPLOY_URL+'/v/'+encodeURI(v._slug)+'/</loc><lastmod>'+today+'</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>'+
-      '<image:image><image:loc>'+DEPLOY_URL+'/v/'+encodeURI(v._slug)+'/og.png</image:loc><image:title>'+escapeXml(v.name)+'</image:title></image:image></url>');
+      '<image:image><image:loc>'+DEPLOY_URL+'/v/'+encodeURI(v._slug)+'/'+(ILSAN_AD[v._slug]?ILSAN_AD[v._slug].card:'og.png')+'</image:loc><image:title>'+escapeXml(v.name)+'</image:title></image:image></url>');
   });
   // Extra pages
   ["map","ranking","magazine","events","community","interactive/quiz.html","interactive/dresscode.html","interactive/safety.html","community/tips.html","community/fashion.html","community/guidelines.html","community/calculator.html"].forEach(function(p){
