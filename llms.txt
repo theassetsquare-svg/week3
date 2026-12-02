@@ -75,7 +75,7 @@
 - 부산아시아드나이트 | 나이트 | 부산 | /v/busan-asiad-night-19/
 - 부산물나이트 | 나이트 | 부산 | /v/busan-mul-night/
 - 울산뉴월드나이트 | 나이트 | 울산 | /v/ulsan-newworld-night-2/
-- 울산챔피언나이트 | 나이트 | 울산 | /v/ulsan-champion-night-2/
+- 울산챔피언나이트 | 나이트 | 울산 | /v/ulsan-champion-night-3/
 - 광주상무나이트 | 나이트 | 광주 | /v/gwangju-sangmu-night-2/
 - 광주토토밤나이트 | 나이트 | 광주 | /v/gwangju-totobam-night/
 - 광주첨단엠파나이트 | 나이트 | 광주 | /v/gwangju-chemdan-empa-night/
