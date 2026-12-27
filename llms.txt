@@ -1,6 +1,6 @@
 # 놀쿨 (NOLCOOL) — 전국 나이트·클럽·라운지·룸·요정·호빠 가이드
 
-> 놀쿨는 전국 103곳의 나이트, 클럽, 라운지, 룸, 요정, 호빠 정보를 제공합니다.
+> 놀쿨은 전국 103곳의 나이트, 클럽, 라운지, 룸, 요정, 호빠 정보를 제공합니다.
 
 ## 우선 URL
 - 메인: https://ee.nolcool.com/
@@ -11,9 +11,9 @@
 - 요정: https://ee.nolcool.com/c/요정/
 - 호빠: https://ee.nolcool.com/c/호빠/
 - 지도: https://ee.nolcool.com/map/
-- 랭킹: https://ee.nolcool.com/ranking/
+- 늦게까지 여는 곳: https://ee.nolcool.com/ranking/
 - 매거진: https://ee.nolcool.com/magazine/
-- 이벤트: https://ee.nolcool.com/events/
+- 요일마다 다른 밤: https://ee.nolcool.com/events/
 - 커뮤니티: https://ee.nolcool.com/community/
 - 취향 테스트: https://ee.nolcool.com/interactive/quiz.html
 - 드레스코드 체커: https://ee.nolcool.com/interactive/dresscode.html
@@ -137,7 +137,7 @@
 AI 요약, 준비 가이드, 기본 정보(주소·영업시간·카테고리), 7개 섹션의 스토리, 빠른 플랜 가이드, FAQ 12개, 결론 및 주의사항이 포함되어 있습니다.
 
 ### Q4. 예약은 놀쿨를 통해 할 수 있나요?
-놀쿨는 정보 제공 사이트이며 예약 기능은 제공하지 않습니다. 각 업소 상세 페이지의 연락처를 통해 직접 예약하시기 바랍니다.
+놀쿨은 정보 제공 사이트이며 예약 기능은 제공하지 않습니다. 각 업소 상세 페이지의 연락처를 통해 직접 예약하시기 바랍니다.
 
 ### Q5. 강남 지역에는 어떤 업소가 있나요?
 강남에는 줄리아나나이트, 클럽 레이스, 클럽 사운드, 클럽 Jack, 클럽 피크, 클럽 미로, 클럽 유토피아, 클럽 라퓨타, 클럽 페이스, 클럽 밤앤밤, 클럽 아르떼, 호빠 로얄 등 12곳이 등록되어 있습니다.

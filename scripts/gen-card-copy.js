@@ -1447,6 +1447,8 @@ var BOOST_LINES=[
   }
   console.log("QA passed");
 
+  // [2026-12-27] v/ 와 c/ 의 글은 확인된 주소 · 시각으로 손봐 둔 것이다. 있으면 지우거나 다시 만들지 않고, 아래 검사만 그대로 한다.
+  if(fs.existsSync(path.join(ROOT,"v"))){ console.log("이미 있는 쪽을 그대로 두고 검사만 합니다"); } else {
   // Clean up old directories
   var vDir = path.join(ROOT,"v");
   var cDir = path.join(ROOT,"c");
@@ -1648,6 +1650,7 @@ var BOOST_LINES=[
   console.log("-".repeat(80));
   console.log("Total: "+densityReport.length+" pages, "+outOfRange+" out of range (1.5-2.5%)");
 
+  }
   // ══════════ OUTPUT GATE — scan REAL generated files; block build on defects ══════════
   (function outputGate(){
     function walk(dir){ var out=[]; if(!fs.existsSync(dir))return out;
