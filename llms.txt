@@ -30,7 +30,7 @@
 - 상봉동한국관나이트 | 나이트 | 상봉동 | /v/sangbongdong-hangukgwan-night/
 - 수유샴푸나이트 | 나이트 | 수유 | /v/suyu-shampoo-night-2/
 - 독산국빈관나이트 | 나이트 | 독산 | /v/doksan-gukbingwan-night-2/
-- 답십리돈텔마마나이트 | 나이트 | 답십리 | /v/dapsimni-dontellmama-night/
+- 답십리미라클나이트 | 나이트 | 답십리 | /v/dapsimni-dontellmama-night/
 - 강서나이트 | 나이트 | 강서 | /v/gangseo-night/
 - 영등포터미널나이트 | 나이트 | 영등포 | /v/yeongdeungpo-terminal-night-2/
 - 노원호박나이트 | 나이트 | 노원 | /v/nowon-hobak-night-2/
@@ -56,14 +56,14 @@
 - 부천메리트나이트 | 나이트 | 부천 | /v/bucheon-merit-night/
 - 부천고래나이트 | 나이트 | 부천 | /v/bucheon-gorae-night/
 - 안산히트나이트 | 나이트 | 안산 | /v/ansan-hit-night-3/
-- 안산돈텔마마나이트 | 나이트 | 안산 | /v/ansan-dontellmama-night/
+- 안산 나이트 | 나이트 | 안산 | /v/ansan-dontellmama-night/
 - 천안스타돔나이트 | 나이트 | 천안 | /v/cheonan-stardom-night/
 - 천안코리아나이트 | 나이트 | 천안 | /v/cheonan-korea-night-3/
 - 대전세븐나이트 | 나이트 | 대전 | /v/daejeon-seven-night-3/
 - 대전원나이트 | 나이트 | 대전 | /v/daejeon-won-night/
 - 대전봉명나이트 | 나이트 | 대전 | /v/daejeon-bongmyeong-night/
 - 대전한국관나이트 | 나이트 | 대전 | /v/daejeon-hangukgwan-night/
-- 청주돈텔마마나이트 | 나이트 | 청주 | /v/cheongju-dontellmama-night/
+- 청주 나이트 | 나이트 | 청주 | /v/cheongju-dontellmama-night/
 - 청주호박나이트 | 나이트 | 청주 | /v/cheongju-hobak-night-3/
 - 서산호박나이트 | 나이트 | 서산 | /v/seosan-hobak-night-2/
 - 대구한국관나이트 | 나이트 | 대구 | /v/daegu-hangukgwan-night/
