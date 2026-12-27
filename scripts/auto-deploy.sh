@@ -6,6 +6,7 @@
 # ═══════════════════════════════════════
 
 cd /home/user/week3
+: "${CLOUDFLARE_API_TOKEN:?비밀 저장소(환경 변수)에 CLOUDFLARE_API_TOKEN 이 없습니다}"
 INTERVAL=3600  # 1시간마다 실행
 
 echo "═══════════════════════════════════════"
@@ -33,8 +34,7 @@ while true; do
 
   # Step 4: Deploy
   echo "[4/4] Cloudflare Pages 배포..."
-  CLOUDFLARE_API_TOKEN=Rmyh9BB6lKFsRjqHZvpMFOBwsbi36MaOEPdWg9sS \
-    npx wrangler pages deploy /home/user/week3 \
+  npx wrangler pages deploy /home/user/week3 \
     --project-name=week3 --commit-dirty=true 2>&1 | tail -3
 
   echo ""

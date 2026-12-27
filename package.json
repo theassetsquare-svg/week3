@@ -13,7 +13,7 @@
     "health": "node scripts/health-check.js",
     "watch": "node scripts/auto-watchdog.js",
     "auto-fix": "node scripts/auto-fix.js",
-    "deploy": "CLOUDFLARE_API_TOKEN=Rmyh9BB6lKFsRjqHZvpMFOBwsbi36MaOEPdWg9sS npx wrangler pages deploy /home/user/week3 --project-name=week3 --commit-dirty=true",
+    "deploy": "npx wrangler pages deploy /home/user/week3 --project-name=week3 --commit-dirty=true",
     "full": "npm run build && npm run audit:full && npm run deploy && npm run health"
   },
   "dependencies": {
