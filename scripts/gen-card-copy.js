@@ -516,7 +516,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     // Intro
     '<div class="detail-section">\n<h2 class="detail-section-title"><!--VN-->'+escapeHtml(venue.name)+' <!--/VN-->'+_p(LBL_INTRO,20)+'</h2>\n<div class="detail-body">'+content.intro+'</div>\n</div>\n'+
     // 후킹 #2: Mid CTA
-    '<div class="detail-section"><div class="mid-cta"><p>전체 리뷰 93개 + 실시간 순위</p><a href="'+MAIN_URL+'" target="_blank" rel="noopener noreferrer">놀쿨에서 확인 &rarr;</a></div></div>\n'+
+    '<div class="detail-section"><div class="mid-cta"><p>가는 길과 여는 시간</p><a href="'+MAIN_URL+'" target="_blank" rel="noopener noreferrer">놀쿨에서 확인 &rarr;</a></div></div>\n'+
     // Info Table
     '<div class="detail-section">\n<h2 class="detail-section-title">'+_p(LBL_INFO,30)+'</h2>\n'+
     '<table class="info-table"><tr><th>주소</th><td>'+escapeHtml(venue.addr)+'</td></tr>'+
@@ -553,6 +553,7 @@ function generateDetailHtml(venue, slug, content, idx) {
     })()+
     // [6] Review Highlight — 직접 가본 손님의 한마디
     (function(){
+      return ''; // 2026-12-27 지어낸 손님 말이라 뺌
       var rv=REVIEWS_POOL[venue.type]||REVIEWS_POOL["나이트"];
       var html='<div class="detail-section">\n<h2 class="detail-section-title">&#128172; 직접 가본 손님의 한마디</h2>\n';
       rv.forEach(function(r){
@@ -669,7 +670,6 @@ function generateDetailHtml(venue, slug, content, idx) {
     '<div class="exit-popup">'+
     '<div class="exit-popup-icon">&#9995;</div>'+
     '<div class="exit-popup-title">잠깐! 이것만 보고 가세요</div>'+
-    '<div class="exit-popup-quote">&ldquo;다른 데 가봤는데 결국 여기로 돌아왔다&rdquo;<br>— '+escapeHtml(venue.name)+' 단골</div>'+
     '<a href="'+MAIN_URL+'" target="_blank" rel="noopener noreferrer" class="exit-popup-btn">놀쿨에서 더 알아보기 &rarr;</a>'+
     '<button class="close-ep" onclick="document.getElementById(\'exitPopup\').classList.remove(\'show\')">닫기</button>'+
     '</div></div>\n'+
