@@ -18,12 +18,12 @@
   }
   // [2] 이어 읽기
   var list=[
-    ['이 옷으로 들어갈 수 있을까','/interactive/dresscode.html'],
-    ['나는 클럽형일까 라운지형일까','/interactive/quiz.html'],
-    ['술 마신 날 집에 가는 법','/interactive/safety.html'],
-    ['N빵 계산기','/community/calculator.html'],
-    ['나이트 가기 전 다섯 가지','/community/tips.html'],
-    ['업종마다 다른 옷차림','/community/fashion.html'],
+    ['이 옷으로 들어갈 수 있을까','/interactive/dresscode'],
+    ['나는 클럽형일까 라운지형일까','/interactive/quiz'],
+    ['술 마신 날 집에 가는 법','/interactive/safety'],
+    ['N빵 계산기','/community/calculator'],
+    ['나이트 가기 전 다섯 가지','/community/tips'],
+    ['업종마다 다른 옷차림','/community/fashion'],
     ['동네별로 찾기','/map/'],
     ['새벽 늦게까지 여는 곳','/ranking/'],
     ['강남과 홍대, 어디가 맞을까','/magazine/'],

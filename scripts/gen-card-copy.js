@@ -1114,10 +1114,10 @@ function generateCommunityPages(venues) {
     '<h2 style="font-size:20px;font-weight:800;margin-bottom:16px;">나이트라이프 커뮤니티</h2>'+
     '<p>놀쿨 커뮤니티에서 다양한 정보를 나누세요. 후기, 팁, 패션, 파티 모집까지.</p>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0;">'+
-    '<a href="/community/tips.html" target="_blank" rel="noopener noreferrer" class="cta-btn" style="text-align:center;display:block;padding:14px;border-radius:12px;">팁·노하우</a>'+
-    '<a href="/community/fashion.html" target="_blank" rel="noopener noreferrer" class="cta-btn cyan" style="text-align:center;display:block;padding:14px;border-radius:12px;">패션·드레스코드</a>'+
-    '<a href="/community/calculator.html" target="_blank" rel="noopener noreferrer" class="cta-btn" style="text-align:center;display:block;padding:14px;border-radius:12px;background:#22C55E;">N빵 계산기</a>'+
-    '<a href="/community/guidelines.html" target="_blank" rel="noopener noreferrer" class="cta-btn purple" style="text-align:center;display:block;padding:14px;border-radius:12px;">이용 규칙</a>'+
+    '<a href="/community/tips" target="_blank" rel="noopener noreferrer" class="cta-btn" style="text-align:center;display:block;padding:14px;border-radius:12px;">팁·노하우</a>'+
+    '<a href="/community/fashion" target="_blank" rel="noopener noreferrer" class="cta-btn cyan" style="text-align:center;display:block;padding:14px;border-radius:12px;">패션·드레스코드</a>'+
+    '<a href="/community/calculator" target="_blank" rel="noopener noreferrer" class="cta-btn" style="text-align:center;display:block;padding:14px;border-radius:12px;background:#22C55E;">N빵 계산기</a>'+
+    '<a href="/community/guidelines" target="_blank" rel="noopener noreferrer" class="cta-btn purple" style="text-align:center;display:block;padding:14px;border-radius:12px;">이용 규칙</a>'+
     '</div>'+
     '<h3 style="font-size:18px;font-weight:700;margin:24px 0 12px;">이번 주 인기 업소</h3>'+topVenues+
     '<div class="cta-box" style="margin-top:24px;"><div class="cta-icon">&#128172;</div><div class="cta-title">글쓰기·댓글·리뷰는 놀쿨에서</div><div class="cta-desc">서브사이트는 정보 열람만 가능합니다.<br>글쓰기, 댓글, 리뷰 작성은 놀쿨에서 참여하세요.</div><a href="'+MAIN_URL+'" target="_blank" rel="noopener noreferrer" class="cta-btn">놀쿨에서 참여하기 &rarr;</a></div>'
